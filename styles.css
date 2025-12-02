@@ -1,0 +1,279 @@
+/* --- Variables de Color --- */
+:root {
+    --color-primary: #E94B3C; /* Rojo */
+    --color-dark: #2A3B47; /* Azul Oscuro (Texto, Nav) */
+    --color-medium: #3D5A80; /* Azul Medio (Footer, Hover Nav) */
+    --color-light: #98C1D9; /* Azul Claro (Acentos, Lema) */
+    --color-background: #F2F4F8; /* Fondo Blanco Roto/Crema */
+    --color-text: #2A3B47;
+    --color-text-light: #F2F4F8;
+}
+
+/* --- Estilos Generales y Tipografía --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    color: var(--color-text);
+    background-color: var(--color-background);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+h1, h2, h3 {
+    font-family: 'Roboto Slab', serif;
+    color: var(--color-primary);
+}
+
+/* --- Header --- */
+header {
+    background: linear-gradient(135deg, var(--color-medium), var(--color-dark));
+    color: var(--color-text-light);
+    padding: 60px 20px 40px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+header .lema {
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: var(--color-light);
+}
+
+header h1 {
+    font-size: 3rem;
+    margin: 10px 0;
+    color: white;
+}
+
+header p {
+    font-size: 1.1rem;
+}
+
+/* --- Navegación --- */
+nav {
+    display: flex;
+    justify-content: center;
+    background-color: var(--color-dark);
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+nav a {
+    color: var(--color-text-light);
+    text-decoration: none;
+    padding: 12px 20px;
+    margin: 0 5px;
+    font-weight: 500;
+    transition: background-color 0.3s, transform 0.1s;
+    border-radius: 5px;
+}
+
+nav a:hover {
+    background-color: var(--color-medium);
+    transform: translateY(-2px);
+}
+
+/* Estilo para la sección activa (controlado por JS) */
+nav a.active {
+    background-color: var(--color-primary);
+    color: white;
+    font-weight: 700;
+}
+
+/* --- Contenido Principal (Carrusel + Secciones) --- */
+.main-content {
+    display: flex;
+    max-width: 1300px;
+    margin: 30px auto;
+    padding: 0 20px;
+    gap: 30px; 
+}
+
+/* Carrusel (Columna Izquierda) */
+.carousel-container {
+    flex: 0 0 350px; 
+    max-width: 350px;
+    position: sticky;
+    top: 70px; 
+    height: fit-content;
+    padding: 20px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.carousel {
+    position: relative;
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.carousel img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.carousel img.active {
+    opacity: 1;
+}
+
+/* Contenedor de las Secciones (Columna Derecha) */
+.sections-wrapper {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px; 
+}
+
+/* Estilo de los Recuadros de Contenido (Orden Descendente Visual) */
+.content-box {
+    padding: 30px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
+    border-left: 5px solid var(--color-primary); 
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.content-box:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.separator {
+    border: 0;
+    height: 3px;
+    background-image: linear-gradient(to right, var(--color-light), var(--color-primary), transparent);
+    margin: 15px 0 25px;
+}
+
+/* Estilos para la lista de Bachilleratos (Viñeta circular) */
+.bachilleratos-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.bachilleratos-list li {
+    margin-bottom: 15px;
+    padding-left: 25px;
+    position: relative;
+}
+
+.bachilleratos-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px; 
+    width: 8px;
+    height: 8px;
+    background-color: var(--color-medium); 
+    border-radius: 50%;
+}
+
+/* --- Contacto y Footer --- */
+.contact-info {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.contact-info h3 {
+    color: var(--color-dark);
+    margin-bottom: 10px;
+}
+
+.contact-info p span {
+    font-weight: 700;
+    color: var(--color-primary);
+    font-size: 1.2rem;
+}
+
+footer {
+    background-color: var(--color-medium);
+    color: var(--color-text-light);
+    text-align: center;
+    padding: 20px 10px;
+    margin-top: 40px;
+}
+
+/* --- Botón "Regresar al Inicio" (Go Top) --- */
+.go-top-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: var(--color-primary);
+    color: white;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    text-decoration: none;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: opacity 0.3s, transform 0.3s;
+    opacity: 0;
+}
+
+.go-top-btn:hover {
+    background-color: #d83a2d;
+    transform: translateY(-3px);
+}
+
+.go-top-btn.show {
+    opacity: 1;
+}
+
+/* --- Media Queries para Adaptabilidad --- */
+@media (max-width: 850px) {
+    .main-content {
+        flex-direction: column;
+        gap: 20px;
+        margin: 20px auto;
+        padding: 0 15px;
+    }
+
+    .carousel-container {
+        flex: none;
+        max-width: 100%;
+        position: static;
+        padding: 15px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        padding: 10px 15px;
+        margin: 5px;
+    }
+
+    header h1 {
+        font-size: 2.2rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+}
